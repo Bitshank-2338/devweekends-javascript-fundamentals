@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A JavaScript fundamentals dashboard: counter, to-do list, quiz, and a concepts lab." />
+  <title>JavaScript Fundamentals Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#panel">Skip to content</a>
+
+  <header class="app-header">
+    <div class="wrap">
+      <h1>JavaScript Fundamentals</h1>
+      <p>Four small demos built with vanilla JavaScript and ES modules.</p>
+    </div>
+  </header>
+
+  <!-- Tab navigation. Each button shows one demo panel. -->
+  <nav class="tabs wrap" aria-label="Demos">
+    <button class="tab is-active" data-tab="counter" aria-selected="true">Counter</button>
+    <button class="tab" data-tab="todo" aria-selected="false">To-Do List</button>
+    <button class="tab" data-tab="quiz" aria-selected="false">Quiz</button>
+    <button class="tab" data-tab="concepts" aria-selected="false">Concepts Lab</button>
+  </nav>
+
+  <main id="panel" class="wrap">
+
+    <!-- ---------- Counter & Goal Tracker ---------- -->
+    <section class="demo is-active" id="counter" aria-label="Counter and goal tracker">
+      <h2>Counter &amp; Goal Tracker</h2>
+      <p class="demo-intro">Count up or down toward a goal you set.</p>
+
+      <p class="counter-value" id="counterValue" aria-live="polite">0</p>
+
+      <div class="btn-row">
+        <button class="btn" id="decrementBtn">− Decrease</button>
+        <button class="btn" id="resetBtn">Reset</button>
+        <button class="btn btn-primary" id="incrementBtn">+ Increase</button>
+      </div>
+
+      <div class="field-inline">
+        <label for="goalInput">Goal</label>
+        <input type="number" id="goalInput" min="1" value="10" />
+        <button class="btn" id="setGoalBtn">Set goal</button>
+      </div>
+
+      <p class="status" id="counterStatus" role="status">Goal is 10. Keep going!</p>
+    </section>
+
+    <!-- ---------- To-Do List ---------- -->
+    <section class="demo" id="todo" aria-label="To-do list" hidden>
+      <h2>To-Do List</h2>
+      <p class="demo-intro">Add tasks, complete them, filter them. Saved in your browser.</p>
+
+      <form class="todo-form" id="todoForm">
+        <label class="visually-hidden" for="todoInput">New task</label>
+        <input type="text" id="todoInput" placeholder="What needs doing?" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <p class="status" id="todoStatus" role="status"></p>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="completed">Completed</button>
+      </div>
+
+      <ul class="todo-list" id="todoList"></ul>
+      <p class="empty" id="todoEmpty">No tasks yet. Add your first one above.</p>
+    </section>
+
+    <!-- ---------- Quiz ---------- -->
+    <section class="demo" id="quiz" aria-label="Quiz" hidden>
+      <h2>Quiz</h2>
+      <p class="demo-intro">Five quick questions about the web. Pick an answer to continue.</p>
+
+      <div id="quizArea">
+        <div class="quiz-meta">
+          <span id="quizProgress">Question 1 of 5</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <p class="quiz-question" id="quizQuestion">Loading…</p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status"></p>
+        <button class="btn btn-primary" id="quizNext" hidden>Next question</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult" hidden>
+        <h3 id="quizResultTitle">Well done!</h3>
+        <p id="quizResultText"></p>
+        <button class="btn btn-primary" id="quizRestart">Restart quiz</button>
+      </div>
+    </section>
+
+    <!-- ---------- Concepts Lab ---------- -->
+    <section class="demo" id="concepts" aria-label="JavaScript concepts lab" hidden>
+      <h2>Concepts Lab</h2>
+      <p class="demo-intro">
+        Click a button to run a small example. The output appears below each one.
+        Open the browser console (F12) to see the same results logged there.
+      </p>
+      <div id="conceptsArea"></div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap">
+      <p>Dev Weekends practice · Built with HTML, CSS &amp; vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- type="module" enables import/export between our JS files -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
